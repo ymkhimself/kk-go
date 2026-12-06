@@ -11,6 +11,9 @@ import (
 固定一个时间段里面可以通过的请求数，到时间就重置，他的状态时离散的，阶梯式的。前两个桶是平滑的
 固定窗口计数器有个问题就是，边界上的双倍突发，比如1s可以通过10个请求，那么第一秒的后半秒过去10个请求，第二秒的前半秒过去10个请求，
 那么边界前后过去了20个请求，双倍的
+
+分布式场景的话，用redis + lua 定义好key，直接计数就行了ttl来维护时间窗口
+
 */
 
 // channel+ticker
@@ -88,6 +91,7 @@ func NewFixedWindowLimiter2(interval time.Duration, windowSize int64) *FixedWind
 		interval:    interval,
 		count:       0,
 		windowStart: time.Now(),
+		mutex:       sync.Mutex{},
 	}
 }
 
