@@ -25,3 +25,4 @@ _cgo_export.*
 *.zip
 
 upload_file
+.env
